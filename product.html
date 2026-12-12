@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Details — ApexStore</title>
+  <link rel="stylesheet" href="styl.css" />
+
+  <!-- Brand Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='25' fill='%232563eb'/><text x='50%' y='68%' font-size='55' font-weight='900' text-anchor='middle' fill='%23ffffff'>▲</text></svg>" />
+
+  <!-- Google Fonts & Font Awesome Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <style>
+    body {
+      background-color: #f1f3f6;
+      color: #212121;
+    }
+    .breadcrumb-nav {
+      max-width: 1280px;
+      margin: 14px auto 0;
+      padding: 0 20px;
+      font-size: 0.82rem;
+      color: #878787;
+    }
+    .breadcrumb-nav a {
+      color: #2874f0;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .product-detail-layout {
+      max-width: 1280px;
+      margin: 16px auto 50px;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 460px 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .detail-left-sticky {
+      position: sticky;
+      top: 80px;
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      border: 1px solid #e0e0e0;
+    }
+    .detail-gallery {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 20px;
+      height: 380px;
+    }
+    .detail-gallery img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+    .action-group-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .btn-add-cart {
+      background: #ff9f00;
+      color: #fff;
+      border: none;
+      padding: 14px;
+      font-weight: 700;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.2s;
+    }
+    .btn-add-cart:hover { background: #e08b00; }
+
+    .btn-buy-now {
+      background: #fb641b;
+      color: #fff;
+      border: none;
+      padding: 14px;
+      font-weight: 700;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.2s;
+    }
+    .btn-buy-now:hover { background: #e05510; }
+
+    .detail-right-content {
+      background: #fff;
+      padding: 24px;
+      border-radius: 8px;
+      border: 1px solid #e0e0e0;
+    }
+    .fk-rating-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #388e3c;
+      color: #fff;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .fk-rating-count {
+      color: #878787;
+      font-size: 0.82rem;
+      margin-left: 6px;
+      font-weight: 600;
+    }
+    .fk-product-title {
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: #212121;
+      margin: 10px 0;
+      line-height: 1.4;
+    }
+    .fk-badge-pill {
+      background: #b60061;
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 4px;
+      display: inline-block;
+      margin-bottom: 8px;
+    }
+
+    .fk-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      margin-top: 4px;
+    }
+    .fk-discount-green {
+      color: #388e3c;
+      font-size: 1.45rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
+    .fk-mrp-cut {
+      color: #878787;
+      text-decoration: line-through;
+      font-size: 1.3rem;
+      font-weight: 500;
+    }
+    .fk-deal-price {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #212121;
+    }
+    .fk-protect-fee {
+      font-size: 0.78rem;
+      color: #717478;
+      margin: 4px 0 16px;
+      cursor: pointer;
+    }
+
+    /* WOW! DEAL Box */
+    .fk-wow-deal {
+      background: #eef7ff;
+      border: 1.5px solid #c7e4ff;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+    .fk-wow-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: #1e293b;
+      cursor: pointer;
+    }
+    .fk-wow-badge {
+      background: #000;
+      color: #fff;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      font-style: italic;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+    }
+    .fk-supercoin-card {
+      background: #fff;
+      border-radius: 8px;
+      padding: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+    }
+    .fk-sc-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .fk-sc-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #ffb703;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 0.85rem;
+    }
+    .btn-apply-blue {
+      color: #2874f0;
+      font-weight: 700;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .btn-apply-blue.applied {
+      color: #388e3c;
+    }
+
+    /* Credit Card & EMI Box */
+    .fk-accordion-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+    .fk-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: #1e293b;
+      cursor: pointer;
+    }
+    .fk-emi-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .fk-emi-box {
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .fk-emi-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #212121;
+    }
+    .fk-emi-sub {
+      font-size: 0.72rem;
+      color: #64748b;
+      margin: 2px 0 4px;
+    }
+    .fk-emi-action {
+      font-size: 0.8rem;
+      color: #2874f0;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    /* Supercoins Bar */
+    .fk-supercoin-bar {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 24px;
+    }
+    .fk-sc-pill {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      padding: 8px 14px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-top: 8px;
+    }
+
+    /* Delivery Details */
+    .fk-delivery-section {
+      border-top: 1px solid #e0e0e0;
+      padding-top: 20px;
+      margin-top: 16px;
+    }
+    .fk-section-h3 {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: #212121;
+      margin-bottom: 14px;
+    }
+    .fk-pincode-strip {
+      background: #eef7ff;
+      border-radius: 8px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: #0f172a;
+      margin-bottom: 10px;
+    }
+    .fk-pincode-strip a {
+      color: #2874f0;
+      text-decoration: none;
+      font-weight: 700;
+      margin-left: 4px;
+      cursor: pointer;
+    }
+    .fk-delivery-date-strip {
+      background: #f8fafc;
+      border-radius: 8px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.92rem;
+      color: #334155;
+      margin-bottom: 10px;
+    }
+    .fk-seller-strip {
+      background: #f8fafc;
+      border-radius: 8px;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    /* Peace of Mind */
+    .fk-peace-section {
+      border-top: 1px solid #e0e0e0;
+      padding-top: 20px;
+    }
+    .fk-peace-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      text-align: center;
+      margin-top: 16px;
+      gap: 12px;
+    }
+    .fk-trust-icon-box {
+      width: 44px;
+      height: 44px;
+      background: #eff6ff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 8px;
+      color: #2874f0;
+      font-size: 1.25rem;
+    }
+    .fk-trust-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #334155;
+      line-height: 1.3;
+    }
+
+    @media (max-width: 900px) {
+      .product-detail-layout { grid-template-columns: 1fr; }
+      .detail-left-sticky { position: static; }
+      .fk-emi-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Announcement Bar -->
+  <aside class="announcement-bar">
+    ⚡ Free Express Shipping on orders over ₹1,999! Limited time festival deal.
+  </aside>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="brand-logo" style="display: flex; align-items: center; gap: 10px; text-decoration: none;">
+        <div style="width: 34px; height: 34px; background: #2563eb; border-radius: 9px; display: flex; align-items: center; justify-content: center; color: #ffffff; font-size: 1.25rem; font-weight: 900; box-shadow: 0 4px 10px rgba(37,99,235,0.35);">
+          ▲
+        </div>
+        <span style="font-size: 1.45rem; font-weight: 800; color: #0f172a; letter-spacing: -0.5px;">
+          Apex<span style="color: #2563eb;">Store</span>
+        </span>
+      </a>
+
+      <div class="nav-actions">
+        <div id="authContainer">
+          <button class="btn btn-outline" onclick="openModal('authModal')">
+            <i class="fa-regular fa-user"></i> <span>Sign In</span>
+          </button>
+        </div>
+
+        <a href="index.html" class="btn btn-outline">
+          <i class="fa-solid fa-arrow-left"></i> <span>Continue Shopping</span>
+        </a>
+        <button class="cart-trigger-btn" onclick="toggleCartDrawer(true)">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span class="cart-badge" id="cartCountBadge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Breadcrumb -->
+  <nav class="breadcrumb-nav">
+    <a href="index.html">Home</a> / <span id="breadcrumbCategory">Category</span> / <span id="breadcrumbTitle">Product</span>
+  </nav>
+
+  <!-- Product Container -->
+  <main class="product-detail-layout" id="productContainer">
+    <div style="grid-column: 1/-1; text-align:center; padding: 100px 0;">
+      <i class="fa-solid fa-spinner fa-spin" style="font-size: 2.2rem; color: #2874f0;"></i>
+      <p style="margin-top: 14px; color: #878787; font-weight: 600;">Loading product specifications & offers...</p>
+    </div>
+  </main>
+
+  <!-- Disclaimer Section -->
+  <section class="disclaimer-accordion">
+    <div class="disclaimer-header" onclick="toggleDisclaimer()">
+      <span>ApexStore - Your go-to place for Online Shopping & Tech Gear</span>
+      <i class="fa-solid fa-plus" id="disclaimerIcon"></i>
+    </div>
+    <div class="disclaimer-content" id="disclaimerBody">
+      <p>
+        ApexStore is India's leading tech and lifestyle marketplace. Discover latest iPhones (14 to 17 Series), flagship Samsung devices, premium mechanical keyboards, wearables, women's ethnic & western wear, fashion jewellery, and footwear at unbeatable festival prices. Enjoy 100% genuine guaranteed products, safe online payments via UPI, Credit/Debit cards, and reliable express doorstep delivery.
+      </p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="mega-footer">
+    <div class="footer-top-container">
+      <div class="footer-col">
+        <h4>ABOUT</h4>
+        <ul>
+          <li><a href="#">Contact Us</a></li>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Apex Stories</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>HELP</h4>
+        <ul>
+          <li><a href="#">Payments</a></li>
+          <li><a href="#">Shipping</a></li>
+          <li><a href="#">Cancellation & Returns</a></li>
+          <li><a href="#">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>CONSUMER POLICY</h4>
+        <ul>
+          <li><a href="#">Terms Of Use</a></li>
+          <li><a href="#">Security</a></li>
+          <li><a href="#">Privacy</a></li>
+          <li><a href="#">EPR Compliance</a></li>
+        </ul>
+      </div>
+      <div class="footer-col footer-address">
+        <h4>Mail Us:</h4>
+        <p>
+          ApexStore Internet Private Limited,<br />
+          Buildings Alyssa, Begonia & Clove,<br />
+          Bengaluru, 560103, Karnataka, India
+        </p>
+      </div>
+    </div>
+    <div class="footer-bottom-bar">
+      <div class="footer-copyright">&copy; 2026 ApexStore.com</div>
+      <div class="footer-payment-badges">
+        <span>VISA</span>
+        <span>Mastercard</span>
+        <span>RuPay</span>
+        <span>UPI</span>
+        <span>NetBanking</span>
+        <span>COD</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Authentication Modal -->
+  <div class="modal-overlay hidden" id="authModal">
+    <div class="modal-card auth-card">
+      <button class="modal-close" onclick="closeModal('authModal')">&times;</button>
+      <div class="auth-tabs">
+        <button class="tab-btn active" id="tabLogin" onclick="switchAuthTab('login')">Sign In</button>
+        <button class="tab-btn" id="tabRegister" onclick="switchAuthTab('register')">Create Account</button>
+      </div>
+      <form id="authForm" onsubmit="handleAuthSubmit(event)">
+        <div class="input-group" id="nameInputGroup" style="display: none;">
+          <label>Full Name</label>
+          <input type="text" id="authName" placeholder="John Doe" />
+        </div>
+        <div class="input-group">
+          <label>Email Address</label>
+          <input type="email" id="authEmail" required placeholder="you@example.com" />
+        </div>
+        <div class="input-group">
+          <label>Password</label>
+          <input type="password" id="authPassword" required placeholder="••••••••" />
+        </div>
+        <button type="submit" class="btn btn-primary w-100" id="authSubmitBtn">Sign In</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Checkout Details Modal -->
+  <div class="modal-overlay hidden" id="checkoutModal">
+    <div class="modal-card auth-card" style="max-width: 520px; max-height: 90vh; overflow-y: auto;">
+      <button class="modal-close" onclick="closeModal('checkoutModal')">&times;</button>
+      <h3 style="margin-bottom: 6px;">Shipping & Payment</h3>
+      <p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 18px;">Enter delivery destination and select payment mode.</p>
+      <form id="checkoutForm" onsubmit="submitOrderWithDetails(event)">
+        <div class="input-group">
+          <label>Full Name</label>
+          <input type="text" id="orderCustName" required placeholder="Recipient Name" />
+        </div>
+        <div class="input-group">
+          <label>Phone Number</label>
+          <input type="tel" id="orderCustPhone" required placeholder="+91 98765 43210" />
+        </div>
+        <div class="input-group">
+          <label>Street Address</label>
+          <input type="text" id="orderAddress" required placeholder="House/Flat No., Road, Landmark" />
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+          <div class="input-group">
+            <label>City</label>
+            <input type="text" id="orderCity" required placeholder="e.g. Asansol" />
+          </div>
+          <div class="input-group">
+            <label>Pincode</label>
+            <input type="text" id="orderPincode" required placeholder="828116" />
+          </div>
+        </div>
+        <div class="input-group" style="margin-top: 10px;">
+          <label>Payment Method</label>
+          <select id="orderPaymentMethod" onchange="handlePaymentMethodChange()" required style="width: 100%; padding: 10px; border-radius: 6px; border: 1px solid var(--border); background: #fff;">
+            <option value="Cash on Delivery (COD)">Cash on Delivery (COD)</option>
+            <option value="UPI / QR Code">UPI (Google Pay / PhonePe / Paytm)</option>
+            <option value="Credit / Debit Card">Credit / Debit Card</option>
+            <option value="Net Banking">Net Banking</option>
+          </select>
+        </div>
+
+        <div id="upiPaymentSection" style="display: none; background: #f8fafc; padding: 14px; border-radius: 8px; border: 1px solid #e2e8f0; margin-bottom: 14px;">
+          <div style="text-align: center; margin-bottom: 12px;">
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=upi://pay?pa=apexstore@upi&pn=ApexStore&cu=INR" alt="UPI QR Code" style="border: 2px solid #000; border-radius: 6px; padding: 4px; background: #fff; width: 130px; height: 130px;" />
+            <p style="font-size: 0.8rem; color: #64748b; margin-top: 6px; font-weight: 500;">Scan with GPay / PhonePe / Paytm</p>
+          </div>
+          <div class="input-group" style="margin-bottom: 0;">
+            <label>Or Enter UPI ID (VPA)</label>
+            <input type="text" id="payUpiId" placeholder="username@oksbi / username@paytm" />
+          </div>
+        </div>
+
+        <div id="cardPaymentSection" style="display: none; background: #f8fafc; padding: 14px; border-radius: 8px; border: 1px solid #e2e8f0; margin-bottom: 14px;">
+          <div class="input-group">
+            <label>Card Number</label>
+            <input type="text" id="payCardNumber" maxlength="19" placeholder="1234 5678 9101 1121" />
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+            <div class="input-group" style="margin-bottom: 0;">
+              <label>Expiry Date</label>
+              <input type="text" id="payCardExpiry" maxlength="5" placeholder="MM/YY" />
+            </div>
+            <div class="input-group" style="margin-bottom: 0;">
+              <label>CVV</label>
+              <input type="password" id="payCardCvv" maxlength="3" placeholder="•••" />
+            </div>
+          </div>
+        </div>
+
+        <div id="netbankingSection" style="display: none; background: #f8fafc; padding: 14px; border-radius: 8px; border: 1px solid #e2e8f0; margin-bottom: 14px;">
+          <div class="input-group" style="margin-bottom: 0;">
+            <label>Select Bank</label>
+            <select id="payBankSelect" style="width: 100%; padding: 10px; border-radius: 6px; border: 1px solid var(--border); background: #fff;">
+              <option value="HDFC Bank">HDFC Bank</option>
+              <option value="State Bank of India (SBI)">State Bank of India (SBI)</option>
+              <option value="ICICI Bank">ICICI Bank</option>
+              <option value="Axis Bank">Axis Bank</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="background: #f8fafc; padding: 12px 16px; border-radius: 6px; margin: 16px 0; border: 1px solid #e2e8f0; display:flex; justify-content:space-between; font-weight:700;">
+          <span>Total Payable Amount:</span>
+          <span id="modalPayableTotal" style="color: #2874f0;">₹0</span>
+        </div>
+        <button type="submit" class="btn btn-primary w-100" id="placeOrderBtn">
+          <i class="fa-solid fa-lock"></i> Confirm & Place Order
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Shopping Cart Slide Drawer -->
+  <div class="cart-backdrop hidden" id="cartBackdrop" onclick="toggleCartDrawer(false)"></div>
+  <aside class="cart-drawer hidden" id="cartDrawer">
+    <div class="cart-header">
+      <div class="cart-title">
+        <i class="fa-solid fa-bag-shopping"></i>
+        <h3>Your Shopping Bag (<span id="cartTotalItems">0</span>)</h3>
+      </div>
+      <button class="icon-close" onclick="toggleCartDrawer(false)">&times;</button>
+    </div>
+    <div class="cart-body" id="cartItemList"></div>
+    <div class="cart-footer">
+      <div class="price-row">
+        <span>Subtotal</span>
+        <span id="cartSubtotalPrice">₹0</span>
+      </div>
+      <div class="price-row">
+        <span>Shipping</span>
+        <span class="free-text">FREE</span>
+      </div>
+      <div class="price-row total-row">
+        <span>Total Due</span>
+        <span id="cartFinalTotal">₹0</span>
+      </div>
+      <button class="btn btn-primary checkout-btn" onclick="executeCheckout()">
+        Proceed to Checkout <i class="fa-solid fa-arrow-right"></i>
+      </button>
+    </div>
+  </aside>
+
+  <div id="toastContainer" class="toast-stack"></div>
+
+  <script src="app.js"></script>
+  <script>
+    let activeProduct = null;
+    let isSuperCoinApplied = false;
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const productId = urlParams.get('id');
+
+      if (!productId) {
+        window.location.href = 'index.html';
+        return;
+      }
+
+      if (typeof allProducts !== 'undefined' && allProducts.length > 0) {
+        activeProduct = allProducts.find(p => p._id === productId);
+      }
+
+      if (!activeProduct) {
+        try {
+          const res = await fetch(`/api/products/${productId}`);
+          if (res.ok) activeProduct = await res.json();
+        } catch (e) {
+          console.warn("Backend lookup failed, checking fallback array.");
+        }
+      }
+
+      if (!activeProduct && typeof FALLBACK_PRODUCTS !== 'undefined') {
+        activeProduct = FALLBACK_PRODUCTS.find(p => p._id === productId) || FALLBACK_PRODUCTS[0];
+      }
+
+      if (activeProduct) {
+        renderFlipkartStylePage(activeProduct);
+      }
+    });
+
+    function renderFlipkartStylePage(p) {
+      const title = p.name || p.title || 'Premium Tech Gear';
+      const image = p.image || p.imageUrl || '';
+      const price = p.price || 449;
+      const originalPrice = Math.round(price * 2.85);
+      const category = p.category || 'Lifestyle';
+      const description = p.description || 'Superb quality item with official brand guarantee.';
+
+      document.title = `${title} — ApexStore`;
+      document.getElementById('breadcrumbCategory').innerText = category;
+      document.getElementById('breadcrumbTitle').innerText = title;
+
+      // Calculate initial delivery date (Current date + 4 days)
+      const formattedDate = calculateDeliveryDate(4);
+
+      const container = document.getElementById('productContainer');
+      container.innerHTML = `
+        <!-- Left Sticky Image & Action Buttons -->
+        <div class="detail-left-sticky">
+          <div class="detail-gallery">
+            <img src="${image}" alt="${title}">
+          </div>
+          <div class="action-group-grid">
+            <button class="btn-add-cart" onclick="addToCart('${p._id}')">
+              <i class="fa-solid fa-cart-shopping"></i> ADD TO CART
+            </button>
+            <button class="btn-buy-now" onclick="buyNowHandler('${p._id}')">
+              <i class="fa-solid fa-bolt"></i> BUY NOW
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Flipkart Specification & Interactive Offers Column -->
+        <div class="detail-right-content">
+          <div>
+            <span class="fk-rating-badge">4.1 <i class="fa-solid fa-star" style="font-size:0.65rem;"></i></span>
+            <span class="fk-rating-count">39 Ratings & 12 Reviews</span>
+          </div>
+
+          <h1 class="fk-product-title">${title}</h1>
+          <span class="fk-badge-pill">Value 365</span>
+
+          <div class="fk-price-row">
+            <span class="fk-discount-green"><i class="fa-solid fa-arrow-down" style="font-size:1.1rem;"></i>65%</span>
+            <span class="fk-mrp-cut">₹${originalPrice.toLocaleString('en-IN')}</span>
+            <span class="fk-deal-price" id="displayDealPrice">₹${price.toLocaleString('en-IN')}</span>
+          </div>
+          <div class="fk-protect-fee" onclick="showToast('Protect Promise Fee provides zero-damage assurance during transit.')">
+            +₹9 Protect Promise Fee <i class="fa-solid fa-angle-right" style="font-size:0.75rem;"></i>
+          </div>
+
+          <!-- Working WOW! DEAL Box -->
+          <div class="fk-wow-deal">
+            <div class="fk-wow-header" onclick="toggleAccordion('wowDealBody', 'wowIcon')">
+              <div style="display:flex; align-items:center; gap:8px;">
+                <span class="fk-wow-badge">WOW! DEAL</span>
+                <span id="wowBuyText">Buy at ₹${(price - 7).toLocaleString('en-IN')}</span>
+              </div>
+              <i class="fa-solid fa-chevron-up" id="wowIcon" style="font-size:0.9rem; color:#64748b;"></i>
+            </div>
+            <div id="wowDealBody" class="fk-supercoin-card">
+              <div class="fk-sc-left">
+                <div class="fk-sc-icon"><i class="fa-solid fa-bolt"></i></div>
+                <div>
+                  <div style="font-size:0.88rem; font-weight:700;">₹7 off</div>
+                  <div style="font-size:0.76rem; color:#64748b;">Save extra ₹7 using ⚡ 7 SuperCoins</div>
+                </div>
+              </div>
+              <button class="btn-apply-blue" id="applySuperCoinBtn" onclick="toggleSuperCoin(${price})">Apply</button>
+            </div>
+          </div>
+
+          <!-- Working Apply for Card, EMI Box -->
+          <div class="fk-accordion-card">
+            <div class="fk-card-header" onclick="toggleAccordion('emiCardBody', 'emiIcon')">
+              <span>Apply for Card, EMI and Pay Later</span>
+              <i class="fa-solid fa-chevron-up" id="emiIcon" style="font-size:0.85rem; color:#64748b;"></i>
+            </div>
+            <div id="emiCardBody" class="fk-emi-grid">
+              <div class="fk-emi-box">
+                <div style="background:#111; color:#fff; border-radius:4px; padding:6px; font-size:0.65rem; font-weight:900;">CARD</div>
+                <div>
+                  <div class="fk-emi-title">₹1,250 Gift Vouchers | 5% Cas...</div>
+                  <div class="fk-emi-sub">ApexStore Axis Bank Credit Card</div>
+                  <span class="fk-emi-action" onclick="applyAxisCard()">Apply Now</span>
+                </div>
+              </div>
+              <div class="fk-emi-box">
+                <div style="background:#facc15; color:#000; border-radius:4px; padding:6px; font-size:0.65rem; font-weight:900;">EMI</div>
+                <div>
+                  <div class="fk-emi-title">Activate Pay Later</div>
+                  <div class="fk-emi-sub">No Cost EMI Options Available</div>
+                  <span class="fk-emi-action" onclick="checkPayLaterLimit()">Check Limit</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Additional benefits -->
+          <div class="fk-supercoin-bar">
+            <div class="fk-card-header" onclick="toggleAccordion('benefitsBody', 'benefitIcon')">
+              <span>Additional benefits on this purchase</span>
+              <i class="fa-solid fa-chevron-up" id="benefitIcon" style="font-size:0.85rem; color:#64748b;"></i>
+            </div>
+            <div id="benefitsBody" class="fk-sc-pill">
+              <div class="fk-sc-icon" style="width:22px; height:22px; font-size:0.7rem;"><i class="fa-solid fa-bolt"></i></div>
+              <span>4 SuperCoins cashback with <b>Plus Silver</b></span>
+            </div>
+          </div>
+
+          <!-- Working Delivery Details Section -->
+          <div class="fk-delivery-section">
+            <div class="fk-section-h3">Delivery details</div>
+            
+            <div class="fk-pincode-strip">
+              <i class="fa-solid fa-location-dot" style="color:#0f172a;"></i>
+              <span id="currentPincodeDisplay">828116</span>
+              <a onclick="changePincodeLocation()">Select delivery location &gt;</a>
+            </div>
+
+            <div class="fk-delivery-date-strip">
+              <i class="fa-solid fa-truck-fast" style="color:#2874f0; font-size:1.1rem;"></i>
+              <span>Delivery by <b id="deliveryDateDisplay">${formattedDate}</b></span>
+            </div>
+
+            <div class="fk-seller-strip">
+              <div style="display:flex; align-items:center; gap:12px;">
+                <i class="fa-solid fa-store" style="color:#64748b; font-size:1.1rem;"></i>
+                <div>
+                  <div style="font-size:0.92rem; font-weight:700;">Seller: RetailNet</div>
+                  <div style="font-size:0.78rem; color:#64748b;">4.3★ • 10 years with ApexStore</div>
+                </div>
+              </div>
+              <a onclick="showToast('Seller RetailNet has a 99% fulfillment rating.')" style="color:#2874f0; font-size:0.85rem; font-weight:700; cursor:pointer;">See other sellers</a>
+            </div>
+          </div>
+
+          <!-- Shop with peace of mind -->
+          <div class="fk-peace-section">
+            <div style="display:flex; justify-content:space-between; align-items:center; cursor:pointer;" onclick="toggleAccordion('peaceBody', 'peaceIcon')">
+              <div class="fk-section-h3" style="margin-bottom:0;">Shop with peace of mind</div>
+              <i class="fa-solid fa-chevron-up" id="peaceIcon" style="font-size:0.9rem; color:#64748b;"></i>
+            </div>
+            <div id="peaceBody" class="fk-peace-grid">
+              <div onclick="showToast('Easy 7-day doorstep replacement or refund guarantee.')" style="cursor:pointer;">
+                <div class="fk-trust-icon-box"><i class="fa-solid fa-rotate-left"></i></div>
+                <div class="fk-trust-label">7-Day<br>Return</div>
+              </div>
+              <div onclick="showToast('Pay via Cash, UPI QR or Card upon product arrival.')" style="cursor:pointer;">
+                <div class="fk-trust-icon-box"><i class="fa-solid fa-money-bill-wave"></i></div>
+                <div class="fk-trust-label">Cash on<br>Delivery</div>
+              </div>
+              <div onclick="showToast('ApexStore Assured: 100% genuine and quality checked.')" style="cursor:pointer;">
+                <div class="fk-trust-icon-box"><i class="fa-solid fa-shield-halved"></i></div>
+                <div class="fk-trust-label">ApexStore<br>Assured</div>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top: 24px; border-top: 1px solid #e0e0e0; padding-top: 16px;">
+            <div style="font-weight:700; font-size:0.95rem; margin-bottom:6px;">Product Description</div>
+            <p style="color:#64748b; font-size:0.88rem; line-height:1.6;">${description}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    // ================= WORKING PHASE HANDLERS =================
+
+    // 1. Pincode Location Changer
+    function changePincodeLocation() {
+      const pin = prompt("Enter your 6-digit Delivery Pincode:", "828116");
+      if (pin && pin.trim().length === 6 && !isNaN(pin)) {
+        document.getElementById('currentPincodeDisplay').innerText = pin.trim();
+        const pinInput = document.getElementById('orderPincode');
+        if (pinInput) pinInput.value = pin.trim();
+
+        // Calculate delivery date dynamically based on pincode region
+        const days = pin.startsWith('8') || pin.startsWith('7') ? 2 : 4;
+        const newDate = calculateDeliveryDate(days);
+        document.getElementById('deliveryDateDisplay').innerText = newDate;
+        showToast(`Delivery available at ${pin.trim()} by ${newDate}`);
+      } else if (pin !== null) {
+        showToast("Please enter a valid 6-digit pincode.");
+      }
+    }
+
+    function calculateDeliveryDate(daysToAdd) {
+      const d = new Date();
+      d.setDate(d.getDate() + daysToAdd);
+      return d.toLocaleDateString('en-US', { weekday: 'long', day: 'numeric', month: 'short' });
+    }
+
+    // 2. SuperCoin Toggle Deal Discount
+    function toggleSuperCoin(originalPrice) {
+      const btn = document.getElementById('applySuperCoinBtn');
+      const dealPriceEl = document.getElementById('displayDealPrice');
+      const wowBuyText = document.getElementById('wowBuyText');
+
+      if (!isSuperCoinApplied) {
+        isSuperCoinApplied = true;
+        const discounted = originalPrice - 7;
+        dealPriceEl.innerText = `₹${discounted.toLocaleString('en-IN')}`;
+        btn.innerText = "Applied ✓";
+        btn.classList.add('applied');
+        wowBuyText.innerText = `Applied (₹${discounted.toLocaleString('en-IN')})`;
+        showToast("⚡ 7 SuperCoins Applied! Extra ₹7 Saved.");
+      } else {
+        isSuperCoinApplied = false;
+        dealPriceEl.innerText = `₹${originalPrice.toLocaleString('en-IN')}`;
+        btn.innerText = "Apply";
+        btn.classList.remove('applied');
+        wowBuyText.innerText = `Buy at ₹${(originalPrice - 7).toLocaleString('en-IN')}`;
+        showToast("SuperCoins Removed.");
+      }
+    }
+
+    // 3. Card & EMI Application Actions
+    function applyAxisCard() {
+      const user = localStorage.getItem('apex_user');
+      if (!user) {
+        openModal('authModal');
+        showToast("Please sign in to apply for ApexStore Axis Card.");
+      } else {
+        alert("🎉 Congratulations! Your pre-approved credit limit is ₹75,000 with 5% unlimited cashback.");
+      }
+    }
+
+    function checkPayLaterLimit() {
+      const pin = document.getElementById('currentPincodeDisplay').innerText;
+      alert(`Instant ₹25,000 Pay Later Limit is active for Pincode ${pin}! No cost EMI available at checkout.`);
+    }
+
+    // 4. Accordion Toggle
+    function toggleAccordion(contentId, iconId) {
+      const el = document.getElementById(contentId);
+      const icon = document.getElementById(iconId);
+      if (!el) return;
+      if (el.style.display === 'none') {
+        el.style.display = el.classList.contains('fk-emi-grid') ? 'grid' : (el.classList.contains('fk-peace-grid') ? 'grid' : 'flex');
+        if (icon) icon.className = "fa-solid fa-chevron-up";
+      } else {
+        el.style.display = 'none';
+        if (icon) icon.className = "fa-solid fa-chevron-down";
+      }
+    }
+
+    // 5. Buy Now Direct Checkout
+    function buyNowHandler(productId) {
+      addToCart(productId);
+      const currentPin = document.getElementById('currentPincodeDisplay').innerText;
+      const orderPinInput = document.getElementById('orderPincode');
+      if (orderPinInput) orderPinInput.value = currentPin;
+      executeCheckout();
+    }
+  </script>
+</body>
+</html>
